@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hallo</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe0f0; /* Pink muda */
+            color: #4a4a4a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden; /* Untuk efek hati */
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            position: relative;
+            z-index: 1; /* Agar di atas hati */
+        }
+
+        h1 {
+            color: #ff69b4; /* Hot pink */
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .love-letter {
+            font-style: italic;
+            color: #6a0572; /* Ungu gelap */
+            border-left: 3px solid #ff69b4;
+            padding-left: 15px;
+            margin: 30px 0;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #ff69b4;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .button:hover {
+            background-color: #e05c9f;
+            transform: translateY(-3px);
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        /* Efek hati berjatuhan */
+        .heart {
+            position: absolute;
+            background-color: #ff69b4;
+            transform: rotate(-45deg);
+            animation: fall linear infinite;
+            pointer-events: none; /* Agar tidak mengganggu interaksi */
+        }
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #ff69b4;
+            border-radius: 50%;
+        }
+        .heart::before {
+            top: -50%;
+            left: 0;
+        }
+        .heart::after {
+            top: 0;
+            left: 50%;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(-45deg) scale(0.5);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(-45deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Halo! ❤️</h1>
+        <p>Halaman ini kubuat khusus untukmu, karena setiap hari bersamamu adalah anugerah terindah bagiku.</p>
+        <p>Terima kasih sudah hadir dan mewarnai duniaku dengan segala kebaikan dan cintamu.</p>
+
+        <div class="love-letter">
+            <p>Sejak pertama kali kita bertemu, aku tahu ada sesuatu yang istimewa. Setiap momen bersamamu adalah kenangan yang akan selalu kusimpan. Aku mencintaimu lebih dari kata-kata yang bisa diungkapkan.</p>
+        </div>
+
+        <p>Aku harap kita bisa terus menciptakan banyak kenangan indah bersama di masa depan. Selamanya bersamamu adalah impianku.</p>
+
+        <a href="https://www.youtube.com/watch?v=GIG38MD_l3k" target="_blank" class="button">Dengarkan Lagu Kita!</a>
+
+        <div class="footer">
+            <p>Dibuat dengan segenap cinta oleh [Nama Kamu] untuk [Nama Pasanganmu]</p>
+            <p>&copy; [Tahun Sekarang] - Selamanya</p>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript untuk membuat efek hati berjatuhan
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            document.body.appendChild(heart);
+
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's'; // 3-5 seconds
+            heart.style.width = Math.random() * 10 + 20 + 'px'; // 20-30px
+            heart.style.height = heart.style.width;
+
+            heart.addEventListener('animationend', () => {
+                heart.remove();
+            });
+        }
+
+        setInterval(createHeart, 300); // Buat hati baru setiap 300ms
+    </script>
+</body>
+</html>
